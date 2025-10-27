@@ -201,6 +201,10 @@ h6 {
   overflow-wrap: break-word;
 }
 
+.container-background-image h1{
+  max-width: 560px ;
+}
+
 p:empty {
   display: none;
 }

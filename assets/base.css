@@ -3205,7 +3205,7 @@ slideshow-slides {
     }
 
     &[size='medium'] {
-      min-height: 35rem;
+      min-height: 45rem;
     }
 
     &[size='large'] {

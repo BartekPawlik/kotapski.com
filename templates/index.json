@@ -729,47 +729,6 @@
         "padding-block-end": 0
       }
     },
-    "marquee_Cwjcip": {
-      "type": "marquee",
-      "blocks": {
-        "text_fjdJ3b": {
-          "type": "text",
-          "settings": {
-            "text": "<p>We make things that work better and last longer.</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "custom",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "tight",
-            "letter_spacing": "tight",
-            "case": "none",
-            "wrap": "nowrap",
-            "color": "var(--color-foreground)",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_fjdJ3b"
-      ],
-      "name": "t:names.marquee_section",
-      "settings": {
-        "movement_direction": "normal",
-        "color_scheme": "",
-        "padding-block-start": 24,
-        "padding-block-end": 24,
-        "gap_between_elements": 24
-      }
-    },
     "custom_plugi_d8TTWd": {
       "type": "custom-plugi",
       "blocks": {
@@ -813,7 +772,7 @@
       ],
       "name": "Karuzela produktów",
       "settings": {
-        "title": "Polecane produkty"
+        "title": "Nowości"
       }
     },
     "category_item_zQwkFz": {
@@ -846,13 +805,20 @@
             "image": "shopify://shop_images/K_55.jpg",
             "collection": "zegarek-1"
           }
+        },
+        "category_Nnxzqg": {
+          "type": "category",
+          "settings": {
+            "collection": ""
+          }
         }
       },
       "block_order": [
         "category_XwwhaV",
         "category_YfFT7q",
         "category_LeUe7e",
-        "category_VDkt4V"
+        "category_VDkt4V",
+        "category_Nnxzqg"
       ],
       "name": "Wybór kategorii",
       "settings": {
@@ -860,6 +826,37 @@
         "show_button": true,
         "button_label": "Sprawdź wszystkie produkty",
         "button_link": "https://kotapski.com/collections/all"
+      }
+    },
+    "section_qenrVx": {
+      "type": "section",
+      "name": "t:names.custom_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "full-width",
+        "section_height": "custom",
+        "section_height_custom": 24,
+        "color_scheme": "",
+        "background_media": "image",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "three_columns_section_fdx7th": {
@@ -900,9 +897,9 @@
   },
   "order": [
     "slideshow_3HDbxQ",
-    "marquee_Cwjcip",
     "custom_plugi_d8TTWd",
     "category_item_zQwkFz",
+    "section_qenrVx",
     "three_columns_section_fdx7th"
   ]
 }

@@ -1,0 +1,260 @@
+{% schema %}
+  {
+    "name": "Kategorie produktów",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Tytuł sekcji"
+      }, {
+        "type": "checkbox",
+        "id": "show_button",
+        "label": "Pokaż przycisk",
+        "default": true
+      }, {
+        "type": "text",
+        "id": "button_label",
+        "label": "Tekst przycisku",
+        "default": "Sprawdź wszystkie produkty"
+      }, {
+        "type": "url",
+        "id": "button_link",
+        "label": "Link przycisku"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "category",
+        "name": "Kategoria",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Zdjęcie kategorii"
+          }, {
+            "type": "collection",
+            "id": "collection",
+            "label": "Kolekcja"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 6,
+    "presets": [
+      {
+        "name": "Kategorie z przyciskiem"
+      }
+    ]
+  }
+
+{% endschema %}
+<hr>
+<section class="my-40 py-40 my-sm-24 py-sm-24">
+  <div class="category-section">
+    <div class="title-container">
+      <h2>{{ section.settings.title }}</h2>
+    </div>
+    <div class="category-tabs">
+      {% for block in section.blocks %}
+        {% if block.settings.collection %}
+          <button class="category-tab" data-handle="{{ block.settings.collection.handle }}">
+            {{ block.settings.collection.title }}
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="category-products">
+      {% for block in section.blocks %}
+        {% assign coll = block.settings.collection %}
+        {% if coll %}
+          <div class="category-product-list {% if forloop.first %} visible{% endif %}" id="products-{{ coll.handle }}">
+            <div class="flex-center">
+              {% for product in coll.products limit: 8 %}
+                <div class="product-item">
+                  <a href="{{ product.url }}">
+                    <img src="{{ product.featured_image | img_url: '400x400' }}" alt="{{ product.title }}">
+                    <div class="desc-container">
+                      <h4>{{ product.title }}</h4>
+                      <p>{{ product.price | money }}</p>
+                    </div>
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+            {% if section.settings.show_button %}
+              <div class="category-button-wrapper">
+                <a href="{{ section.settings.button_link }}" class="category-button">
+                  {{ section.settings.button_label }}
+                </a>
+              </div>
+            {% endif %}
+
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<hr>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const tabs = document.querySelectorAll(".category-tab");
+    const productLists = document.querySelectorAll(".category-product-list");
+
+    if (tabs.length > 0) {
+      const firstHandle = tabs[0].dataset.handle;
+      const firstList = document.getElementById(`products-${firstHandle}`);
+      if (firstList) {
+        firstList.classList.add("visible");
+      }
+      tabs[0].classList.add("active");
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+
+        productLists.forEach(list => {
+          list.classList.remove("visible");
+          list.style.display = "none";
+        });
+        tabs.forEach(t => t.classList.remove("active"));
+
+
+        const handle = tab.dataset.handle;
+        const list = document.getElementById(`products-${handle}`);
+        if (list) {
+          list.style.display = "block";
+          setTimeout(() => list.classList.add("visible"), 10);
+        }
+        tab.classList.add("active");
+      });
+    });
+  });
+</script>
+
+
+<style>
+
+
+  .category-button-wrapper {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .category-section h2 {
+  ;
+  /* color: #EFBF62; */
+}
+
+
+.category-button {
+  display: inline-block;
+  background-color: #000;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s ease-in-out;
+
+}
+
+
+.category-section {
+  text-align: center;
+  padding-left: 4rem;
+  padding-right: 4rem;
+  max-width: 1452px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+.category-tab {
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 24px;
+  border: inherit;
+  background: inherit;
+  font-weight: 500;
+}
+
+.category-tab.active {
+  color: #EFBF62;
+  transition: 0.2s ease-in-out;
+}
+
+.desc-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 15px 15px;
+}
+
+.category-product-list {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: none;
+}
+
+.category-product-list.visible {
+  display: block !important;
+  opacity: 1;
+  transition: 0.2s ease-in-out;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+
+.product-item h4 {
+  font-size: 24px;
+  font-weight: 500;
+  padding-top: 16px;
+  height: 64px;
+}
+
+.product-item {
+  text-align: center;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  height: 393px;
+  width: 367px;
+}
+
+.product-item img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.product-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.product-item img {
+  width: 367px;
+  object-fit: cover;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 1000px) {}
+</style>

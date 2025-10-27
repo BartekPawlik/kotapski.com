@@ -1,0 +1,178 @@
+{% comment %} Swiper CSS & JS {% endcomment %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<hr>
+<section class="my-40 py-40 my-sm-24 py-sm-24">
+  <div class="my-product-carousel">
+    <div class="title-container">
+      <h2>{{ section.settings.title }}</h2>
+    </div>
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          {% assign product = all_products[block.settings.product] %}
+          {% if product %}
+            <div class="swiper-slide">
+              <a href="{{ product.url }}">
+                <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}">
+                <div class="desc-container">
+                  <h4>{{ product.title }}</h4>
+                  <p>{{ product.price | money }}</p>
+                </div>
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+<hr>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+  new Swiper('.swiper', {
+    slidesPerView: 4,
+    spaceBetween: 45,
+    loop: true, // zachowaj loop
+    autoplay: {
+      delay: 3000, // 3 sekundy między slajdami
+      disableOnInteraction: false, // nadal autoplay po interakcji
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    breakpoints: {
+      0: { slidesPerView: 1 },
+      768: { slidesPerView: 2 },
+      1024: { slidesPerView: 4 }
+    }
+  });
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Karuzela produktów",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Tytuł karuzeli",
+        "default": "Polecane produkty"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "product_block",
+        "name": "Produkt",
+        "settings": [
+          {
+            "type": "product",
+            "id": "product",
+            "label": "Wybierz produkt"
+          }
+        ]
+      }, {
+        "type": "text_block",
+        "name": "Tekst",
+        "settings": [
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Treść",
+            "default": "Tu wpisz tekst"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 10,
+    "presets": [
+      {
+        "name": "Karuzela produktów",
+        "category": "Produkty"
+      }
+    ]
+  }
+{% endschema %}
+
+
+<style>
+
+  .swiper-slide h4 {
+    font-weight: 500;
+    font-size: 24px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    height: 64px;
+  }
+
+  .swiper-slide p {
+    margin-top: auto;
+    font-size: 16px;
+  }
+
+
+  .my-product-carousel h2 {
+    margin-bottom: 40px;
+    text-align: center;
+    /* color: #EFBF62; */
+  }
+
+  .swiper {
+    padding-left: 4rem;
+    padding-right: 4rem;
+    max-width: 1452px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .swiper-slide {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    height: 363px;
+    width: 367px;
+  }
+  .swiper-slide .desc-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 15px 15px;
+  }
+
+  .swiper-slide:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .swiper-slide img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: #000;
+    /* Możesz zmienić na kolor brandu */
+  }
+
+  .swiper-pagination-bullet {
+    background: #000;
+    /* Możesz zmienić na kolor brandu */
+  }
+</style>

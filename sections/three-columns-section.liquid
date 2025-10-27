@@ -1,0 +1,126 @@
+{% schema %}
+  {
+    "name": "Trzy kolumny",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Tytuł sekcji",
+        "default": "Nasz zespół"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "column",
+        "name": "Kolumna",
+        "settings": [
+          {
+            "type": "text",
+            "id": "column_title",
+            "label": "Tytuł kolumny",
+            "default": "Tytuł"
+          }, {
+            "type": "richtext",
+            "id": "column_text",
+            "label": "Tekst kolumny",
+            "default": "<p>Opis lub tekst kolumny.</p>"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 3,
+    "presets": [
+      {
+        "name": "Trzy kolumny",
+        "category": "Produkty"
+      }
+    ]
+  }
+{% endschema %}
+
+<section class="three-columns-section my-40 py-40 my-sm-24 py-sm-24">
+  <div class="title-container">
+    {% if section.settings.section_title != blank %}
+      <h2 class="section-title">{{ section.settings.section_title }}</h2>
+    {% endif %}
+
+    <div class="columns">
+      {% for block in section.blocks %}
+        <div class="column-item">
+          {% if block.settings.column_title != blank %}
+            <h4 class="column-title">{{ block.settings.column_title }}</h4>
+          {% endif %}
+          <div class="column-text">{{ block.settings.column_text }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+
+  .three-columns-section {
+    text-align: center;
+    padding-left: 4rem;
+    padding-right: 4rem;
+    max-width: 1452px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+  }
+
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .column-item {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 340px;
+    min-height: 280px;
+    transition: 0.3s ease-in-out;
+  }
+
+  .column-item:hover h4 {
+    color: #EFBF62;
+    transition: 0.3s ease-in-out;
+  }
+
+  .column-item:hover {
+    transform: scale(1.02);
+  }
+
+  .column-item h4 {
+    font-weight: 500;
+    font-size: 24px;
+  }
+
+  .column-item p {
+    font-size: 16px;
+  }
+
+  .column-title {
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+  }
+
+  .column-text p {
+    margin: 0;
+  }
+
+  @media (min-width: 1280px) {
+    .columns {
+      gap: 60px !important;
+    }
+  }
+</style>

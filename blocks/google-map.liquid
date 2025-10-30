@@ -2,7 +2,6 @@
   {% content_for 'block', type: 'contact-form-submit-button', id: 'submit-button' %}
 {% endcapture %}
 
-{% render 'contact-form', settings: block.settings, submit_button: submit_button %}
 
 {% if block.settings.show_map %}
   <div class="contact-map"

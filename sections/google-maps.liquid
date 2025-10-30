@@ -27,6 +27,6 @@
 }
 {% endschema %}
 
-<div class="google-map-section" style="width:100%; max-width:100%; overflow:hidden;">
+<div class="google-map-section" style="width:100%; max-width:600px; overflow:hidden;">
   {{ section.settings.iframe_code | replace: 'height=\"400\"', 'height=\"' | append: section.settings.height | append: '\"' }}
 </div>
